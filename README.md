@@ -1,5 +1,3 @@
-[![Certifa](https://certifa.net/og/banner.png)](https://certifa.net)
-
 
 Cybersecurity & Cloud BSc at Hogeschool Utrecht. Offensive security on my own time.
 
