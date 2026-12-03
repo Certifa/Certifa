@@ -82,11 +82,11 @@ text{{font-family:{SANS}}}
     (OUT / f"{name}.svg").write_text(doc, encoding="utf8")
 
 
-def crosses(h, inset=28):
+def crosses(h, inset=28, marks=True):
     """The thin frame lines with + marks at the corners, as on every certifa.net section."""
     x0, x1 = inset, W - inset
     p = f'<g stroke="{LINE}" stroke-width="1"><line x1="{x0}" y1="0" x2="{x0}" y2="{h}"/><line x1="{x1}" y1="0" x2="{x1}" y2="{h}"/></g>'
-    for x in (x0, x1):
+    for x in (x0, x1) if marks else ():
         for y in (inset, h - inset):
             p += f'<path d="M{x - 6} {y}h12M{x} {y - 6}v12" stroke="#3a3a3a"/>'
     return p
@@ -351,7 +351,7 @@ def marquee():
 
 
 def project_cards(d):
-    CW, CH = 440, 340
+    CW, CH = 450, 340
     global W
     keep = W
     W = CW
@@ -382,81 +382,94 @@ def project_cards(d):
 
 
 def footer():
-    H = 420
+    """Contact block, split in three images so each part can link somewhere:
+    the address (mailto), the button band (one image per button) and the wordmark."""
+    H = 180
     mail = "mike@certifa.net"
-    d1, wd = dots("certifa", 0, 0, 17, 3, gap=1)
-    sx = (W - wd + 22) / 2
-    body = [crosses(H), kicker(392, 52, "Get in touch", "M-3.5 -2.5h7v5h-7zM-3.5 -2.5l3.5 2.5l3.5 -2.5"),
+    body = [crosses(H, marks=False), kicker(392, 52, "Get in touch", "M-3.5 -2.5h7v5h-7zM-3.5 -2.5l3.5 2.5l3.5 -2.5"),
             f'<clipPath id="tm"><rect class="tm" x="{450 - 165}" y="72" width="0" height="56"/></clipPath>',
             f'<text clip-path="url(#tm)" x="450" y="114" font-size="42" font-weight="700" letter-spacing="-1.5" fill="{TEXT}" text-anchor="middle">{mail}</text>',
             f'<rect class="caret" x="{450 - 165}" y="82" width="2.5" height="40" fill="{ACCENT}"/>',
             f'<line x1="{450 - 165}" y1="128" x2="{450 + 165}" y2="128" stroke="{LINE}"/>',
-            f'<text x="450" y="156" font-size="14" fill="{MUTED}" text-anchor="middle">CTF teams, internship leads, or feedback on a writeup. Mail reaches me fastest.</text>',
-            f'<line x1="0" y1="196" x2="{W}" y2="196" stroke="{LINE}"/>',
-            f'<defs><mask id="wm"><path d="{d1}" transform="translate({sx:.1f} 226)" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></mask>'
-            f'<linearGradient id="sh" x1="0" x2="1"><stop offset="0" stop-color="#6b6b6b"/><stop offset=".45" stop-color="#6b6b6b"/>'
-            f'<stop offset=".5" stop-color="#f5f5f5"/><stop offset=".55" stop-color="#6b6b6b"/><stop offset="1" stop-color="#6b6b6b"/></linearGradient></defs>',
-            f'<g mask="url(#wm)"><rect class="sh" x="-{W}" y="200" width="{W * 3}" height="180" fill="url(#sh)"/></g>',
-            f'<text x="70" y="{H - 18}" font-size="12" fill="{DIM}">Offensive security, Utrecht</text>',
-            f'<text x="{W - 70}" y="{H - 18}" font-size="12" fill="{DIM}" text-anchor="end">{dt.date.today().year} Certifa</text>']
+            f'<text x="450" y="160" font-size="14" fill="{MUTED}" text-anchor="middle">CTF teams, internship leads, or feedback on a writeup. Mail reaches me fastest.</text>']
     n = len(mail)
     css = (f".tm{{animation:tm 8s steps({n}) infinite}}@keyframes tm{{0%{{width:0}}35%,85%{{width:330px}}100%{{width:330px}}}}"
            f".caret{{animation:cm 8s steps({n}) infinite,bk 1s steps(1) infinite}}@keyframes cm{{0%{{transform:translateX(0)}}35%,100%{{transform:translateX(332px)}}}}"
-           "@keyframes bk{50%{opacity:0}}"
-           f".sh{{animation:sh 5s ease-in-out infinite}}@keyframes sh{{0%{{transform:translateX(-{W * .6:.0f}px)}}100%{{transform:translateX({W * .6:.0f}px)}}}}")
-    svg("footer", H, "\n".join(body), css, f"Get in touch: {mail}")
+           "@keyframes bk{50%{opacity:0}}")
+    svg("contact", H, "\n".join(body), css, f"Get in touch: {mail}")
+
+    H = 230
+    d1, wd = dots("certifa", 0, 0, 17, 3, gap=1)
+    sx = (W - wd + 22) / 2
+    body = [f'<line x1="0" y1="0.5" x2="{W}" y2="0.5" stroke="{LINE}"/>',
+            f'<defs><mask id="wm"><path d="{d1}" transform="translate({sx:.1f} 30)" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></mask>'
+            f'<linearGradient id="sh" x1="0" x2="1"><stop offset="0" stop-color="#6b6b6b"/><stop offset=".45" stop-color="#6b6b6b"/>'
+            f'<stop offset=".5" stop-color="#f5f5f5"/><stop offset=".55" stop-color="#6b6b6b"/><stop offset="1" stop-color="#6b6b6b"/></linearGradient></defs>',
+            f'<g mask="url(#wm)"><rect class="sh" x="-{W}" y="4" width="{W * 3}" height="180" fill="url(#sh)"/></g>',
+            f'<text x="70" y="{H - 18}" font-size="12" fill="{DIM}">Offensive security, Utrecht</text>',
+            f'<text x="{W - 70}" y="{H - 18}" font-size="12" fill="{DIM}" text-anchor="end">{dt.date.today().year} Certifa</text>']
+    css = f".sh{{animation:sh 5s ease-in-out infinite}}@keyframes sh{{0%{{transform:translateX(-{W * .6:.0f}px)}}100%{{transform:translateX({W * .6:.0f}px)}}}}"
+    svg("wordmark", H, "\n".join(body), css, "certifa")
 
 
-def compose():
-    """Stack the sections into one SVG. GitHub leaves gaps between separate images and pads
-    align="left" ones, so one image is the only way to get a seamless black block."""
-    import re
-    parts = [("hero", 0, 900)] + [("projects", 0, 900)]
-    parts += [(f"card-{slug}", (i % 2) * 450 + 10, 440) for i, (slug, *_) in enumerate(PROJECTS)]
-    parts += [("stats", 0, 900), ("footer", 0, 900)]
-    out, y, row_h = [], 0, 0
-    for name, x, w in parts:
-        f = OUT / f"{name}.svg"
-        doc = f.read_text(encoding="utf8")
-        h = int(re.search(r'height="(\d+)"', doc).group(1))
-        inner = doc[doc.index(">") + 1:doc.rindex("</svg>")]
-        if w == 900 or x == 10:
-            y += row_h
-            row_h = h
-        out.append(f'<svg x="{x}" y="{y}" width="{w}" height="{h}" viewBox="0 0 {w} {h}">{inner}</svg>')
-        f.unlink()
-    total = y + row_h
-    (OUT / "profile.svg").write_text(
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="900" height="{total}" viewBox="0 0 900 {total}" role="img" '
-        f'aria-label="Certifa: Break systems. Document truth. Projects, GitHub stats and contact.">'
-        f'<rect width="900" height="{total}" fill="{BG}"/>{"".join(out)}</svg>', encoding="utf8")
+BUTTONS = [  # slug, label, href, icon path, icon style
+    ("site", "certifa.net", "https://certifa.net",
+     "M-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0M-6 0h12M0 -6c-3 3-3 9 0 12c3-3 3-9 0-12", f'fill="none" stroke="{TEXT}" stroke-width="1.3"'),
+    ("linkedin", "LinkedIn", "https://www.linkedin.com/in/mike-bliek-3b319a161",
+     "M-6.5 -6.5h13v13h-13z", 'fill="#0a66c2" rx="2"'),
+    ("hackthebox", "HackTheBox", "https://profile.hackthebox.com/profile/019c2f48-7b5d-73a8-b798-3ee811960672",
+     "M0 -6.5l5.6 3.2v6.6l-5.6 3.2l-5.6-3.2v-6.6zM0 -6.5v13M-5.6 -3.3l5.6 3.2l5.6-3.2", 'fill="none" stroke="#9fef00" stroke-width="1.3"'),
+]
 
 
-def buttons():
-    global W
-    keep = W
-    for slug, label, icon, col in [
-        ("linkedin", "LinkedIn", "M-6 -6h12v12h-12z", "#0a66c2"),
-        ("hackthebox", "HackTheBox", "M0 -6.5l5.6 3.2v6.6l-5.6 3.2l-5.6-3.2v-6.6zM0 -6.5v13M-5.6 -3.3l5.6 3.2l5.6-3.2", "#9fef00"),
-        ("site", "certifa.net", "M-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0M-6 0h12M0 -6c-3 3-3 9 0 12c3-3 3-9 0-12", TEXT),
-    ] + [(slug, title, "M-5 -6h8a2 2 0 0 1 2 2v10h-8a2 2 0 0 1-2-2zM-5 4a2 2 0 0 1 2-2h8", DIM) for slug, _, _, title, *_ in PROJECTS]:
-        w = 46 + len(label) * 8
-        W = w
-        fill = f'fill="{col}"' if slug == "linkedin" else f'fill="none" stroke="{col}" stroke-width="1.3"'
-        inner = (f'<rect x="2" y="2" width="{w - 4}" height="36" rx="9" fill="{CARD}" stroke="{LINE}"/>'
-                 f'<path d="{icon}" transform="translate(22 20)" {fill}/>'
-                 + ('<text x="22" y="24" font-size="8.5" font-weight="700" fill="#fff" text-anchor="middle">in</text>' if slug == "linkedin" else "")
-                 + f'<text x="36" y="25" font-size="13.5" font-weight="600" fill="{TEXT}">{label}</text>')
-        doc = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="40" viewBox="0 0 {w} 40" role="img" aria-label="{label}">'
-               f'<style>text{{font-family:{SANS}}}</style>{inner}</svg>')
+def button_band():
+    """The site's contact buttons, as a black band of tiles that sum to the full width.
+    Returns [(file, href, width in px of 900)]."""
+    H, gap = 64, 10
+    tiles = []
+    for slug, label, href, icon, style in BUTTONS:
+        bw = 50 + len(label) * 8.2
+        tw = bw + gap
+        body = (f'<rect width="{tw:.1f}" height="{H}" fill="{BG}"/>'
+                f'<rect x="{gap / 2}" y="6.5" width="{bw:.1f}" height="41" rx="8" fill="#171717" stroke="#262626"/>'
+                f'<path d="{icon}" transform="translate({gap / 2 + 22} 27)" {style}/>'
+                + ('<text x="{0}" y="31" font-size="8.5" font-weight="700" fill="#fff" text-anchor="middle">in</text>'.format(gap / 2 + 22) if slug == "linkedin" else "")
+                + f'<text x="{gap / 2 + 38}" y="32" font-size="14" font-weight="600" fill="{TEXT}">{label}</text>')
+        tiles.append((slug, href, tw, body))
+    side = (W - sum(t[2] for t in tiles)) / 2
+    out = []
+    for name, xline, w in (("band-l", 28, side), ("band-r", side - 28, side)):
+        doc = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w:.1f}" height="{H}" viewBox="0 0 {w:.1f} {H}">'
+               f'<rect width="{w:.1f}" height="{H}" fill="{BG}"/><line x1="{xline}" y1="0" x2="{xline}" y2="{H}" stroke="{LINE}"/></svg>')
+        (OUT / f"{name}.svg").write_text(doc, encoding="utf8")
+    for slug, href, tw, body in tiles:
+        doc = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{tw:.1f}" height="{H}" viewBox="0 0 {tw:.1f} {H}" role="img" aria-label="{slug}">'
+               f'<style>text{{font-family:{SANS}}}</style>{body}</svg>')
         (OUT / f"btn-{slug}.svg").write_text(doc, encoding="utf8")
-    W = keep
+    return [("band-l", None, side)] + [(f"btn-{s}", h, tw) for s, h, tw, _ in tiles] + [("band-r", None, side)]
+
+
+def readme(band):
+    """Every image gets align="top": GitHub pads align=left/right ones, and plain inline
+    images sit on the text baseline, which leaves a seam under each row."""
+    def img(name, href, pct, alt):
+        tag = f'<img align="top" src="assets/{name}.svg" width="{pct}%" alt="{esc(alt)}">'
+        return f'<a href="{href}">{tag}</a>' if href else tag
+    parts = [img("hero", "https://certifa.net", 100, "Certifa. Break systems. Document truth. CPTS earned, November 2026."),
+             img("projects", "https://certifa.net/projects/", 100, "Projects")]
+    parts += [img(f"card-{slug}", f"https://github.com/{full}", 50, f"{title}: {desc}")
+              for slug, full, _, title, desc, *_ in PROJECTS]
+    parts += [img("stats", f"https://github.com/{USER}?tab=repositories", 100, "GitHub stats, contribution calendar and languages"),
+              img("contact", "mailto:mike@certifa.net", 100, "Get in touch: mike@certifa.net")]
+    parts += [img(name, href, f"{100 * w / W:.4f}".rstrip("0"), name.replace("btn-", "")) for name, href, w in band]
+    parts += [img("wordmark", "https://certifa.net", 100, "certifa")]
+    (OUT.parent / "README.md").write_text(f'<div align="center">{"".join(parts)}</div>\n', encoding="utf8")
 
 
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     data = fetch()
-    hero(); stats(data); marquee(); project_cards(data); footer(); compose(); buttons()
+    hero(); stats(data); marquee(); project_cards(data); footer(); readme(button_band())
     for f in sorted(OUT.glob("*.svg")):
         assert f.read_text(encoding="utf8").startswith("<svg"), f
         print(f"{f.name:28} {f.stat().st_size // 1024:>4} KB")
