@@ -5,6 +5,7 @@ Needs a token for live GitHub numbers: GITHUB_TOKEN env (the Action) or `gh auth
 Everything that isn't live data (writeups, projects, certs) is in the lists below: edit and rerun.
 """
 import datetime as dt
+import hashlib
 import json
 import math
 import os
@@ -453,7 +454,8 @@ def readme(band):
     """Every image gets align="top": GitHub pads align=left/right ones, and plain inline
     images sit on the text baseline, which leaves a seam under each row."""
     def img(name, href, pct, alt):
-        tag = f'<img align="top" src="assets/{name}.svg" width="{pct}%" alt="{esc(alt)}">'
+        v = hashlib.sha1((OUT / f"{name}.svg").read_bytes()).hexdigest()[:8]  # new URL per content: busts GitHub's image cache
+        tag = f'<img align="top" src="assets/{name}.svg?v={v}" width="{pct}%" alt="{esc(alt)}">'
         return f'<a href="{href}">{tag}</a>' if href else tag
     parts = [img("hero", "https://certifa.net", 100, "Certifa. Break systems. Document truth. CPTS earned, November 2026."),
              img("projects", "https://certifa.net/projects/", 100, "Projects")]
