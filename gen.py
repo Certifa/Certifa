@@ -446,7 +446,7 @@ def button_band():
         doc = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{tw:.1f}" height="{H}" viewBox="0 0 {tw:.1f} {H}" role="img" aria-label="{slug}">'
                f'<style>text{{font-family:{SANS}}}</style>{body}</svg>')
         (OUT / f"btn-{slug}.svg").write_text(doc, encoding="utf8")
-    return [("band-l", None, side)] + [(f"btn-{s}", h, tw) for s, h, tw, _ in tiles] + [("band-r", None, side)]
+    return [("band-l", "https://certifa.net", side)] + [(f"btn-{s}", h, tw) for s, h, tw, _ in tiles] + [("band-r", "https://certifa.net", side)]
 
 
 def readme(band):
