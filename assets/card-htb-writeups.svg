@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="340" viewBox="0 0 440 340" role="img" aria-label="htb-writeups: HackTheBox machines, written up from first port to root. Full versions on certifa.net.">
+<style>
+text{font-family:Geist,Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
+.mono{font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+@keyframes L0{0%,4%{opacity:0;transform:translateX(-4px)}7%,92%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes L1{0%,15%{opacity:0;transform:translateX(-4px)}18%,92%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes L2{0%,26%{opacity:0;transform:translateX(-4px)}29%,92%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes L3{0%,37%{opacity:0;transform:translateX(-4px)}40%,92%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes L4{0%,48%{opacity:0;transform:translateX(-4px)}51%,92%{opacity:1;transform:none}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:1ms!important;animation-delay:0s!important;animation-iteration-count:1!important}}
+</style>
+<rect width="440" height="340" fill="#0a0a0a"/>
+<rect x="24" y="27" width="18" height="18" rx="5" fill="#13203d"/><path d="M0 -4l3.5 1.5v2.5c0 2-1.5 3.3-3.5 4c-2-.7-3.5-2-3.5-4v-2.5z" transform="translate(33 36)" stroke="#5b8cff" stroke-width="1.4" fill="none" stroke-linecap="round"/><text x="50" y="40" font-size="12.5" fill="#848484">06 · Writeups</text>
+<text x="24" y="86" font-size="32" font-weight="700" letter-spacing="-1" fill="#f5f5f5">htb-writeups</text>
+<text x="416" y="84" font-size="13" fill="#848484" text-anchor="end">★ 0</text>
+<text x="24" y="114" font-size="13.5" fill="#a3a3a3">HackTheBox machines, written up from first port to root.</text>
+<text x="24" y="133" font-size="13.5" fill="#a3a3a3">Full versions on certifa.net.</text>
+<rect x="24" y="160" width="392" height="118" rx="10" fill="#111111" stroke="#222222"/><circle cx="38" cy="174" r="3.5" fill="#333"/><circle cx="50" cy="174" r="3.5" fill="#333"/><circle cx="62" cy="174" r="3.5" fill="#333"/>
+<text class="mono" style="animation:L0 9.0s infinite" x="38" y="200" font-size="11.5" fill="#f87171" xml:space="preserve">Pirate      HARD    Windows</text>
+<text class="mono" style="animation:L1 9.0s infinite" x="38" y="217" font-size="11.5" fill="#f87171" xml:space="preserve">DarkZero    HARD    Windows</text>
+<text class="mono" style="animation:L2 9.0s infinite" x="38" y="234" font-size="11.5" fill="#fbbf24" xml:space="preserve">Gavel       MEDIUM  Linux</text>
+<text class="mono" style="animation:L3 9.0s infinite" x="38" y="251" font-size="11.5" fill="#4ade80" xml:space="preserve">Kobold      EASY    Linux</text>
+<text class="mono" style="animation:L4 9.0s infinite" x="38" y="268" font-size="11.5" fill="#5b8cff" xml:space="preserve">+5 more on certifa.net/writeups</text>
+<text class="mono" x="24" y="316" font-size="10.5" letter-spacing=".6" fill="#848484">MERMAID · HACKTHEBOX</text><text x="416" y="316" font-size="12.5" fill="#f5f5f5" text-anchor="end">Source →</text>
+</svg>
