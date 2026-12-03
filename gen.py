@@ -80,7 +80,7 @@ text{{font-family:{SANS}}}
 <rect width="{W}" height="{h}" fill="{BG}"/>
 {body}
 </svg>'''
-    (OUT / f"{name}.svg").write_text(doc, encoding="utf8")
+    (OUT / f"{name}.svg").write_text(doc, encoding="utf8", newline="\n")
 
 
 def crosses(h, inset=28, marks=True):
@@ -442,11 +442,11 @@ def button_band():
     for name, xline, w in (("band-l", 28, side), ("band-r", side - 28, side)):
         doc = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w:.1f}" height="{H}" viewBox="0 0 {w:.1f} {H}">'
                f'<rect width="{w:.1f}" height="{H}" fill="{BG}"/><line x1="{xline}" y1="0" x2="{xline}" y2="{H}" stroke="{LINE}"/></svg>')
-        (OUT / f"{name}.svg").write_text(doc, encoding="utf8")
+        (OUT / f"{name}.svg").write_text(doc, encoding="utf8", newline="\n")
     for slug, href, tw, body in tiles:
         doc = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{tw:.1f}" height="{H}" viewBox="0 0 {tw:.1f} {H}" role="img" aria-label="{slug}">'
                f'<style>text{{font-family:{SANS}}}</style>{body}</svg>')
-        (OUT / f"btn-{slug}.svg").write_text(doc, encoding="utf8")
+        (OUT / f"btn-{slug}.svg").write_text(doc, encoding="utf8", newline="\n")
     return [("band-l", "https://certifa.net", side)] + [(f"btn-{s}", h, tw) for s, h, tw, _ in tiles] + [("band-r", "https://certifa.net", side)]
 
 
@@ -455,7 +455,7 @@ def readme(band):
     images sit on the text baseline, which leaves a seam under each row."""
     def img(name, href, pct, alt):
         v = hashlib.sha1((OUT / f"{name}.svg").read_bytes()).hexdigest()[:8]  # new URL per content: busts GitHub's image cache
-        tag = f'<img align="top" src="assets/{name}.svg?v={v}" width="{pct}%" alt="{esc(alt)}">'
+        tag = f'<img align="top" src="https://raw.githubusercontent.com/{USER}/{USER}/main/assets/{name}.svg?v={v}" width="{pct}%" alt="{esc(alt)}">'
         return f'<a href="{href}">{tag}</a>' if href else tag
     parts = [img("hero", "https://certifa.net", 100, "Certifa. Break systems. Document truth. CPTS earned, November 2026."),
              img("projects", "https://certifa.net/projects/", 100, "Projects")]
@@ -465,7 +465,7 @@ def readme(band):
               img("contact", "mailto:mike@certifa.net", 100, "Get in touch: mike@certifa.net")]
     parts += [img(name, href, f"{100 * w / W:.4f}".rstrip("0"), name.replace("btn-", "")) for name, href, w in band]
     parts += [img("wordmark", "https://certifa.net", 100, "certifa")]
-    (OUT.parent / "README.md").write_text(f'<div align="center">{"".join(parts)}</div>\n', encoding="utf8")
+    (OUT.parent / "README.md").write_text(f'<div align="center">{"".join(parts)}</div>\n', encoding="utf8", newline="\n")
 
 
 if __name__ == "__main__":
