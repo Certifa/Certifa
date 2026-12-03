@@ -302,7 +302,7 @@ def stats(d):
     shades = ["#161616", "#1d2b4f", "#2c4a94", "#4371df", ACCENT]
     gx, gy, cs, gap = 70, 286, 11, 3.2
     body.append(f'<text x="70" y="276" font-size="12" fill="{DIM}">{d["total"]} contributions in the last year</text>'
-                f'<text x="{W - 70}" y="276" font-size="12" fill="{DIM}" text-anchor="end">streak {d["current"]} days · best {d["longest"]}</text>')
+                f'<text x="{W - 70}" y="276" font-size="12" fill="{DIM}" text-anchor="end">streak {d["current"]} day{"" if d["current"] == 1 else "s"} · best {d["longest"]}</text>')
     for wi, w in enumerate(weeks):
         for c in w["contributionDays"]:
             dow = dt.date.fromisoformat(c["date"]).isoweekday() % 7
