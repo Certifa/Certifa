@@ -374,7 +374,7 @@ def project_cards(d):
             css.append(f"@keyframes L{i}{{0%,{a}%{{opacity:0;transform:translateX(-4px)}}{a + 3}%,92%{{opacity:1;transform:none}}100%{{opacity:0}}}}")
             body.append(f'<text class="mono" style="animation:L{i} {period}s infinite" x="38" y="{ty + 40 + i * 17}" font-size="11.5" fill="{col}" xml:space="preserve">{esc(line)}</text>')
         body.append(f'<text class="mono" x="24" y="{CH - 24}" font-size="10.5" letter-spacing=".6" fill="{DIM}">{esc(tags)}</text>'
-                    f'<text x="{CW - 24}" y="{CH - 24}" font-size="12.5" fill="{TEXT}" text-anchor="end">Source →</text>')
+                    f'<text class="mono" x="{CW - 24}" y="{CH - 24}" font-size="10.5" fill="{DIM}" text-anchor="end">{esc(full)}</text>')
         svg(f"card-{slug}", CH, "\n".join(body), "\n".join(css), f"{title}: {desc}")
     W = keep
 
@@ -407,6 +407,31 @@ def footer():
     svg("footer", H, "\n".join(body), css, f"Get in touch: {mail}")
 
 
+def compose():
+    """Stack the sections into one SVG. GitHub leaves gaps between separate images and pads
+    align="left" ones, so one image is the only way to get a seamless black block."""
+    import re
+    parts = [("hero", 0, 900)] + [("projects", 0, 900)]
+    parts += [(f"card-{slug}", (i % 2) * 450 + 10, 440) for i, (slug, *_) in enumerate(PROJECTS)]
+    parts += [("stats", 0, 900), ("footer", 0, 900)]
+    out, y, row_h = [], 0, 0
+    for name, x, w in parts:
+        f = OUT / f"{name}.svg"
+        doc = f.read_text(encoding="utf8")
+        h = int(re.search(r'height="(\d+)"', doc).group(1))
+        inner = doc[doc.index(">") + 1:doc.rindex("</svg>")]
+        if w == 900 or x == 10:
+            y += row_h
+            row_h = h
+        out.append(f'<svg x="{x}" y="{y}" width="{w}" height="{h}" viewBox="0 0 {w} {h}">{inner}</svg>')
+        f.unlink()
+    total = y + row_h
+    (OUT / "profile.svg").write_text(
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="900" height="{total}" viewBox="0 0 900 {total}" role="img" '
+        f'aria-label="Certifa: Break systems. Document truth. Projects, GitHub stats and contact.">'
+        f'<rect width="900" height="{total}" fill="{BG}"/>{"".join(out)}</svg>', encoding="utf8")
+
+
 def buttons():
     global W
     keep = W
@@ -414,7 +439,7 @@ def buttons():
         ("linkedin", "LinkedIn", "M-6 -6h12v12h-12z", "#0a66c2"),
         ("hackthebox", "HackTheBox", "M0 -6.5l5.6 3.2v6.6l-5.6 3.2l-5.6-3.2v-6.6zM0 -6.5v13M-5.6 -3.3l5.6 3.2l5.6-3.2", "#9fef00"),
         ("site", "certifa.net", "M-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0M-6 0h12M0 -6c-3 3-3 9 0 12c3-3 3-9 0-12", TEXT),
-    ]:
+    ] + [(slug, title, "M-5 -6h8a2 2 0 0 1 2 2v10h-8a2 2 0 0 1-2-2zM-5 4a2 2 0 0 1 2-2h8", DIM) for slug, _, _, title, *_ in PROJECTS]:
         w = 46 + len(label) * 8
         W = w
         fill = f'fill="{col}"' if slug == "linkedin" else f'fill="none" stroke="{col}" stroke-width="1.3"'
@@ -431,7 +456,7 @@ def buttons():
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     data = fetch()
-    hero(); stats(data); marquee(); project_cards(data); footer(); buttons()
+    hero(); stats(data); marquee(); project_cards(data); footer(); compose(); buttons()
     for f in sorted(OUT.glob("*.svg")):
         assert f.read_text(encoding="utf8").startswith("<svg"), f
         print(f"{f.name:28} {f.stat().st_size // 1024:>4} KB")

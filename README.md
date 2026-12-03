@@ -1,6 +1,13 @@
-<div align="center"><a href="https://certifa.net"><img align="left" src="assets/hero.svg" width="100%" alt="Certifa. Break systems. Document truth. CPTS earned, November 2026."></a><img align="left" src="assets/projects.svg" width="100%" alt="Projects"><a href="https://github.com/Certifa/Aegis"><img align="left" src="assets/card-aegis.svg" width="50%" alt="Aegis: policy and provenance gateway between an AI agent and its tools"></a><a href="https://github.com/Certifa/netgrade"><img align="left" src="assets/card-netgrade.svg" width="50%" alt="Netgrade: passive security scan of a domain, scored in plain language"></a><a href="https://github.com/Certifa/nmapfullscan"><img align="left" src="assets/card-nmapfullscan.svg" width="50%" alt="nmapfullscan: full TCP sweep, then service detection on only the open ports"></a><a href="https://github.com/Certifa/ShellForge"><img align="left" src="assets/card-shellforge.svg" width="50%" alt="ShellForge: offline reverse shell payloads for a given IP and port"></a><a href="https://github.com/Certifa/htb-tracker"><img align="left" src="assets/card-htb-tracker.svg" width="50%" alt="htb-tracker: methodology checklist with notes per step"></a><a href="https://github.com/Certifa/htb-writeups"><img align="left" src="assets/card-htb-writeups.svg" width="50%" alt="htb-writeups: HackTheBox machines written up in full"></a><img align="left" src="assets/stats.svg" width="100%" alt="GitHub stats, contribution calendar and languages"><a href="mailto:mike@certifa.net"><img align="left" src="assets/footer.svg" width="100%" alt="Get in touch: mike@certifa.net"></a></div>
+<a href="https://certifa.net"><img src="assets/profile.svg" width="100%" alt="Certifa. Break systems. Document truth. CPTS earned, November 2026. Projects: Aegis, Netgrade, nmapfullscan, ShellForge, htb-tracker, htb-writeups. GitHub stats. Contact: mike@certifa.net"></a>
 
 <p align="center">
+<a href="https://github.com/Certifa/Aegis"><img src="assets/btn-aegis.svg" alt="Aegis"></a>
+<a href="https://github.com/Certifa/netgrade"><img src="assets/btn-netgrade.svg" alt="Netgrade"></a>
+<a href="https://github.com/Certifa/nmapfullscan"><img src="assets/btn-nmapfullscan.svg" alt="nmapfullscan"></a>
+<a href="https://github.com/Certifa/ShellForge"><img src="assets/btn-shellforge.svg" alt="ShellForge"></a>
+<a href="https://github.com/Certifa/htb-tracker"><img src="assets/btn-htb-tracker.svg" alt="htb-tracker"></a>
+<a href="https://github.com/Certifa/htb-writeups"><img src="assets/btn-htb-writeups.svg" alt="htb-writeups"></a>
+<br>
 <a href="https://certifa.net"><img src="assets/btn-site.svg" alt="certifa.net"></a>
 <a href="https://www.linkedin.com/in/mike-bliek-3b319a161"><img src="assets/btn-linkedin.svg" alt="LinkedIn"></a>
 <a href="https://profile.hackthebox.com/profile/019c2f48-7b5d-73a8-b798-3ee811960672"><img src="assets/btn-hackthebox.svg" alt="HackTheBox"></a>
