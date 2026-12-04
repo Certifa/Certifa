@@ -411,13 +411,14 @@ text{font-family:Geist,Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif
 <rect class="cell" style="animation-delay:1.900s" x="808.4" y="314.4" width="11" height="11" rx="2.5" fill="#161616"/>
 <rect class="cell" style="animation-delay:1.900s" x="808.4" y="328.6" width="11" height="11" rx="2.5" fill="#161616"/>
 <rect class="cell" style="animation-delay:1.900s" x="808.4" y="342.8" width="11" height="11" rx="2.5" fill="#2c4a94"/>
+<rect class="cell" style="animation-delay:1.900s" x="808.4" y="357.0" width="11" height="11" rx="2.5" fill="#161616"/>
 <text x="70" y="390" font-size="12" fill="#848484">Languages</text><clipPath id="lb"><rect class="bar" x="70" y="400" width="760" height="8" rx="4"/></clipPath><g clip-path="url(#lb)">
-<rect x="70.0" y="400" width="222.3" height="8" fill="#5b8cff"/>
-<rect x="291.8" y="400" width="176.1" height="8" fill="#8fb0ff"/>
-<rect x="467.4" y="400" width="157.4" height="8" fill="#d4d4d4"/>
-<rect x="624.3" y="400" width="86.5" height="8" fill="#848484"/>
-<rect x="710.3" y="400" width="51.0" height="8" fill="#525252"/>
-<rect x="760.7" y="400" width="69.8" height="8" fill="#2e2e2e"/>
+<rect x="70.0" y="400" width="221.5" height="8" fill="#5b8cff"/>
+<rect x="291.0" y="400" width="178.2" height="8" fill="#8fb0ff"/>
+<rect x="468.7" y="400" width="156.8" height="8" fill="#d4d4d4"/>
+<rect x="625.0" y="400" width="86.2" height="8" fill="#848484"/>
+<rect x="710.7" y="400" width="50.8" height="8" fill="#525252"/>
+<rect x="761.0" y="400" width="69.5" height="8" fill="#2e2e2e"/>
 </g>
 <circle cx="74" cy="430" r="4" fill="#5b8cff"/><text x="83" y="434" font-size="12.5" fill="#a3a3a3">Astro 29%</text>
 <circle cx="160.8" cy="430" r="4" fill="#8fb0ff"/><text x="169.8" y="434" font-size="12.5" fill="#a3a3a3">Python 23%</text>
