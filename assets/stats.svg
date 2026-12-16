@@ -409,6 +409,7 @@ text{font-family:Geist,Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif
 <rect class="cell" style="animation-delay:1.900s" x="808.4" y="286.0" width="11" height="11" rx="2.5" fill="#161616"/>
 <rect class="cell" style="animation-delay:1.900s" x="808.4" y="300.2" width="11" height="11" rx="2.5" fill="#161616"/>
 <rect class="cell" style="animation-delay:1.900s" x="808.4" y="314.4" width="11" height="11" rx="2.5" fill="#161616"/>
+<rect class="cell" style="animation-delay:1.900s" x="808.4" y="328.6" width="11" height="11" rx="2.5" fill="#161616"/>
 <text x="70" y="390" font-size="12" fill="#848484">Languages</text><clipPath id="lb"><rect class="bar" x="70" y="400" width="760" height="8" rx="4"/></clipPath><g clip-path="url(#lb)">
 <rect x="70.0" y="400" width="205.9" height="8" fill="#5b8cff"/>
 <rect x="275.4" y="400" width="189.7" height="8" fill="#8fb0ff"/>
